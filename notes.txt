@@ -1,0 +1,54 @@
+Step 2️⃣ Create a Kubernetes Secret (best practice)
+
+kubectl create secret generic aureole-backend-env \
+  --from-literal=DATABASE_URL_ASYNC=postgresql+asyncpg://postgres:postgres@aureole-postgres:5432/aureole \
+  --from-literal=DATABASE_URL_SYNC=postgresql+psycopg2://postgres:postgres@aureole-postgres:5432/aureole \
+  --from-literal=SECRET_KEY=HastaLaVista \
+  --from-literal=ALGORITHM=HS256 \
+  --from-literal=ACCESS_TOKEN_EXPIRE_MINUTES=30 \
+  --from-literal=REFRESH_TOKEN_EXPIRE_MINUTES=60
+
+
+📁 STEP 1: Create project folder
+
+      mkdir aureole-operator
+      cd aureole-operator
+
+ 
+🚀 STEP 2: Initialize Kubebuilder project
+
+ kubebuilder init \
+  --domain aureole.com \
+  --repo github.com/andrews326/aureole-operator
+
+
+🧩 STEP 3: Create Custom Resource (CRD)
+  kubebuilder create api \
+  --group aureole \
+  --version v1 \
+  --kind AureoleApp
+
+  
+  Answer:
+
+    Create resource? → yes
+
+    Create controller? → yes
+
+
+New important files created:
+
+  - api/v1/aureoleapp_types.go
+  - controllers/aureoleapp_controller.go
+  
+ These two files = ❤️ of operator.
+ 
+ 
+🛠️ STEP 4: Implement the Operator Logic
+
+  - Edit api/v1/aureoleapp_types.go to define the spec and status of AureoleApp CRD.
+  - Edit controllers/aureoleapp_controller.go to implement reconciliation logic.
+
+
+  
+

@@ -1,0 +1,4 @@
+## Append samples of your project ##
+resources:
+- aureole_v1_aureoleapp.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

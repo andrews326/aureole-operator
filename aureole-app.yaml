@@ -1,0 +1,9 @@
+apiVersion: aureole.aureole.com/v1
+kind: AureoleApp
+metadata:
+  name: aureole
+  namespace: default
+spec:
+  frontendReplicas: 1
+  backendReplicas: 1
+  postgresStorage: 5Gi

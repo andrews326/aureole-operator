@@ -1,0 +1,9 @@
+apiVersion: aureole.aureole.com/v1
+kind: AureoleApp
+metadata:
+  labels:
+    app.kubernetes.io/name: aureole-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: aureoleapp-sample
+spec:
+  # TODO(user): Add fields here
